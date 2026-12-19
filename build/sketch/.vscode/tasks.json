@@ -1,0 +1,55 @@
+#line 1 "/Users/monke_eann/Documents/Arduino/VibeCodingChallenge/.vscode/tasks.json"
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Arduino: Compile",
+            "type": "shell",
+            "command": "arduino-cli",
+            "args": [
+                "compile",
+                "--fqbn",
+                "esp32:esp32:esp32c3:CDCOnBoot=cdc",
+                "--build-path",
+                "./build",
+                "."
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Arduino: Compile & Upload",
+            "type": "shell",
+            "command": "arduino-cli",
+            "args": [
+                "compile",
+                "--fqbn",
+                "esp32:esp32:esp32c3:CDCOnBoot=cdc",
+                "--build-path",
+                "./build",
+                "--upload",
+                "-p",
+                "/dev/cu.usbmodem1101",
+                "."
+            ],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Arduino: Serial Monitor",
+            "type": "shell",
+            "command": "arduino-cli",
+            "args": [
+                "monitor",
+                "-p",
+                "/dev/cu.usbmodem1101",
+                "--config",
+                "baudrate=115200,dtr=off,rts=off"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

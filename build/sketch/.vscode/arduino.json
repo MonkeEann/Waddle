@@ -1,0 +1,7 @@
+#line 1 "/Users/monke_eann/Documents/Arduino/VibeCodingChallenge/.vscode/arduino.json"
+{
+    "configuration": "JTAGAdapter=default,CDCOnBoot=cdc,PartitionScheme=default,CPUFreq=160,FlashMode=qio,FlashFreq=80,FlashSize=4M,UploadSpeed=460800,DebugLevel=none,EraseFlash=none,ZigbeeMode=default",
+    "board": "esp32:esp32:esp32c3",
+    "sketch": "VibeCodingChallenge.ino",
+    "port": "/dev/tty.usbmodem1101"
+}
