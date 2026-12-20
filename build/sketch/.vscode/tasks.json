@@ -33,7 +33,7 @@
                 "./build",
                 "--upload",
                 "-p",
-                "/dev/cu.usbmodem1101",
+                "/dev/cu.usbmodem101",
                 "."
             ],
             "problemMatcher": ["$gcc"]
@@ -45,7 +45,7 @@
             "args": [
                 "monitor",
                 "-p",
-                "/dev/cu.usbmodem1101",
+                "/dev/cu.usbmodem101",
                 "--config",
                 "baudrate=115200,dtr=off,rts=off"
             ],

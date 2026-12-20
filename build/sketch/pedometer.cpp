@@ -47,7 +47,8 @@ void trackSteps(unsigned long now){
     }
     if (movement < RESET_THRESHOLD) stepReady = true;
 
-    // Serial.println(movement);  // uncomment for Serial Plotter tuning
+    sendMovementData();
+    Serial.println(movement);  // uncomment for Serial Plotter tuning
     }
 }
 void resetSteps(unsigned long now){

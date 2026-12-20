@@ -8,7 +8,7 @@
 #define SCL_PIN 4
 
 // Step Detection Config
-const float THRESHOLD       = 1.5f;  // m/s^2 above baseline
+const float THRESHOLD       = 2.0f;  // m/s^2 above baseline
 const float RESET_THRESHOLD = 0.7f;
 
 // Timing Config

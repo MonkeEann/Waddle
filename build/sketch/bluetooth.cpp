@@ -4,6 +4,7 @@
 #include <BLEUtils.h>
 
 BLECharacteristic *stepCharacteristic;
+BLECharacteristic *movementCharacteristic;
 BLECharacteristic *resetCharacteristic;
 
 std::atomic<bool> deviceConnected{false};
@@ -47,6 +48,17 @@ void sendStepData() {
         stepCharacteristic->notify();
     }
 }
+void sendMovementData(){
+    float movement = getMovement();
+    uint8_t buffer[sizeof(movement)];
+    memcpy(buffer, &movement, sizeof(movement));
+
+    movementCharacteristic->setValue(buffer, sizeof(buffer));
+
+    if (deviceConnected){
+        movementCharacteristic->notify();
+    }
+}
 void setupBLE() {
     BLEDevice::init("StepBand");
 
@@ -63,6 +75,14 @@ void setupBLE() {
 
     stepCharacteristic->addDescriptor(new BLE2902());
 
+    movementCharacteristic = service->createCharacteristic(
+        MOVEMENT_UUID,
+        BLECharacteristic::PROPERTY_READ |
+        BLECharacteristic::PROPERTY_NOTIFY
+    );
+
+    movementCharacteristic ->addDescriptor(new BLE2902());
+
     resetCharacteristic = service->createCharacteristic(
         RESET_UUID,
         BLECharacteristic::PROPERTY_WRITE
@@ -71,6 +91,7 @@ void setupBLE() {
     resetCharacteristic->setCallbacks(new MyResetCallbacks());
 
     sendStepData();
+    sendMovementData();
 
     service->start();
 
