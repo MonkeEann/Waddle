@@ -20,7 +20,7 @@ void setup() {
   if (!findSensor()) {
     showError("SENSOR NOT FOUND");
     while (true) delay(1000);
-  }
+  } 
   if (!initializeSensor()) {
     showError("SENSOR INIT ERROR");
     while (true) delay(1000);
