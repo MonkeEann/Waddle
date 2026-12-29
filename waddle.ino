@@ -28,6 +28,7 @@ void setup() {
   Serial.println("Sensor ready");
   updateDisplay();
 
+  loadTuning();
   setupBLE();
 }
 
@@ -36,7 +37,7 @@ void loop() {
 
   if (resetRequested.exchange(false)) {
   
-    resetSteps;
+    resetSteps(now);
     sendStepData();
     updateDisplay();
 

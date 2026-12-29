@@ -28,7 +28,10 @@ class MyResetCallbacks : public BLECharacteristicCallbacks {
         auto value = characteristic->getValue();
 
         if (value.length() == 1 && value[0] == 1) {
-        resetRequested = true;
+            resetRequested = true;
+        } else if (value.length() == 5 && value[0] == 2) {
+            const auto *bytes = reinterpret_cast<const uint8_t *>(value.c_str());
+            requestTuning(bytes[1] | (bytes[2] << 8), bytes[3] | (bytes[4] << 8));
         }
     }
 };
@@ -48,10 +51,8 @@ void sendStepData() {
     }
 }
 void sendMovementData(){
-    float movement = getMovement();
-    uint8_t buffer[sizeof(movement)];
-    memcpy(buffer, &movement, sizeof(movement));
-
+    uint8_t buffer[20];
+    motionPacket(buffer);
     movementCharacteristic->setValue(buffer, sizeof(buffer));
 
     if (deviceConnected){
