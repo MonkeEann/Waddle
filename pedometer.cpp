@@ -22,7 +22,7 @@ void requestTuning(uint16_t floor100, uint16_t cooldown) {
 void loadTuning() {
     storage = settings.begin("waddle", false);
     if (!storage) { saveStatus = 128; return; }
-    uint32_t saved = settings.getUInt("tuning", 0);
+    uint32_t saved = settings.getUInt("tuningV2", 0);
     requestTuning(saved & 65535, saved >> 16);
 }
 
@@ -42,7 +42,7 @@ void trackSteps(unsigned long now) {
         clearRhythm();
         detector.floor100 = value & 65535;
         detector.cooldown = value >> 16;
-        saveStatus = storage && settings.putUInt("tuning", value) == 4 ? 0 : 128;
+        saveStatus = storage && settings.putUInt("tuningV2", value) == 4 ? 0 : 128;
     }
     float x, y, z;
     if (!readAcceleration(x, y, z)) return;
